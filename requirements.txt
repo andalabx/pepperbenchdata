@@ -2,3 +2,6 @@
 # 7.1+ changes whitespace handling and breaks two English quotes, while 6.x
 # changes the Arabic extraction and breaks two Arabic quotes. Do not unpin.
 pypdf==7.0.0
+# jsonschema implements schema/fact-document.schema.json. Pinned with the schema
+# so a library upgrade cannot silently accept a record shape the CI used to reject.
+jsonschema==4.26.0

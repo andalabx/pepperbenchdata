@@ -21,5 +21,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Schema check
+        run: python3 check_schema.py
+
+      - name: Count check
+        run: python3 check_counts.py
+
       - name: Validate fact layer
         run: python3 validate_data.py
