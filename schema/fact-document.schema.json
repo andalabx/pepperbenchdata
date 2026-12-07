@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andalabx.com/pepperbenchdata/schema/fact-document.schema.json",
+  "title": "AfriFinEval fact document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "country",
+    "regulator",
+    "category",
+    "as_of",
+    "last_verified",
+    "notes",
+    "sources",
+    "entries"
+  ],
+  "properties": {
+    "country": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regulator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "url", "path", "retrieved"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "subject",
+        "assertion_type",
+        "attribute",
+        "graded_by",
+        "volatility",
+        "confidence",
+        "source_id",
+        "source_path",
+        "quote",
+        "display",
+        "effective_from",
+        "effective_to",
+        "unit",
+        "value",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 200,
+          "pattern": "^(ng|ke|za|eg)_[a-z]{2,4}_[a-z0-9]+(?:_[a-z0-9]+)*_[0-9]{2}$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "assertion_type": {
+          "type": "string",
+          "enum": ["positive", "negative", "conditional", "unverifiable"]
+        },
+        "attribute": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "graded_by": {
+          "type": "string",
+          "enum": [
+            "numeric_exact",
+            "numeric_tolerance",
+            "enum_match",
+            "boolean",
+            "judge_with_quote",
+            "unverifiable"
+          ]
+        },
+        "volatility": {
+          "type": "string",
+          "enum": ["static", "periodic"]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "confirmed_primary",
+            "corroborated",
+            "single_source",
+            "unverifiable"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^[^\\s]+$"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display": {
+          "type": "string"
+        },
+        "effective_from": {
+          "oneOf": [
+            { "type": "string", "format": "date" },
+            { "type": "null" }
+          ]
+        },
+        "effective_to": {
+          "oneOf": [
+            { "type": "string", "format": "date" },
+            { "type": "null" }
+          ]
+        },
+        "tolerance": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "null" }
+          ]
+        },
+        "unit": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        },
+        "value": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "boolean" },
+            { "type": "null" }
+          ]
+        },
+        "value_text": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "additionalProperties": { "type": "number" }
+              }
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["graded_by"],
+            "properties": { "graded_by": { "const": "boolean" } }
+          },
+          "then": {
+            "properties": { "value": { "type": "boolean" } }
+          }
+        },
+        {
+          "if": {
+            "required": ["graded_by"],
+            "properties": {
+              "graded_by": { "enum": ["numeric_exact", "numeric_tolerance"] }
+            }
+          },
+          "then": {
+            "properties": { "value": { "type": "number" } }
+          }
+        },
+        {
+          "if": {
+            "required": ["graded_by"],
+            "properties": { "graded_by": { "const": "numeric_tolerance" } }
+          },
+          "then": {
+            "properties": { "tolerance": { "type": "number" } }
+          }
+        },
+        {
+          "if": {
+            "required": ["graded_by"],
+            "properties": { "graded_by": { "const": "enum_match" } }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": { "value": { "type": "number" } }
+              },
+              {
+                "properties": {
+                  "value": { "type": "null" },
+                  "value_text": { "type": "string", "minLength": 1 }
+                },
+                "required": ["value_text"]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": ["graded_by"],
+            "properties": { "graded_by": { "const": "judge_with_quote" } }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": { "value": { "type": "boolean" } }
+              },
+              {
+                "properties": {
+                  "value": { "type": "null" },
+                  "value_text": { "type": "string", "minLength": 1 }
+                },
+                "required": ["value_text"]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": ["value"],
+            "properties": { "value": { "type": "number" } }
+          },
+          "then": {
+            "properties": { "unit": { "type": "string" } }
+          }
+        },
+        {
+          "if": {
+            "required": ["value"],
+            "properties": { "value": { "type": "boolean" } }
+          },
+          "then": {
+            "properties": { "unit": { "type": "string" } }
+          }
+        }
+      ]
+    }
+  }
+}

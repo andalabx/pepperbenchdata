@@ -17,6 +17,8 @@ Confidence: confirmed_primary 321, single_source 85, corroborated 29.
 
 `validate_data.py` re-extracts the text of every cited file and searches it for the entry's quote, after whitespace and ligature normalisation. An entry whose quote cannot be found in the file it cites is a hard failure. Current state: 40 files, 435 entries, 0 issues.
 
+`check_schema.py` also validates every record against `schema/fact-document.schema.json` (fields, types, enums, value/unit consistency, effective-date order, unique ids), and `check_counts.py` compares the per-file and total counts with `counts.json`. Both are CI steps beside the quote check.
+
 It does not check that the number in `value` matches the number in the quote. That was spot-checked by hand, including the M-Pesa KSh 500,000 daily and KSh 250,000 per-transaction limits and the InstaPay EGP 120,000 daily cap.
 
 ## Known gaps, recorded rather than invented

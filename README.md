@@ -44,6 +44,13 @@ Grading modes: 204 `numeric_exact`, 156 `judge_with_quote`, 50 `enum_match`,
 - `validate_data.py` re-extracts the text of every cited file and searches it
   for that quote, after whitespace and ligature normalisation. An unquotable
   fact is a hard failure. Current state: 40 files, 435 entries, 0 issues.
+- `check_schema.py` validates every record against
+  `schema/fact-document.schema.json`: required fields, types, enums,
+  value/unit consistency, effective-date order and unique ids. A shape change
+  fails the build.
+- `check_counts.py` compares the per-file and total record counts with
+  `counts.json`. A count change fails the build until the counts are updated
+  deliberately.
 - Money is stored in minor units, never as a formatted string. `1000` with
   `NGN_minor` is ₦10.
 - Every entry carries `effective_from`, a `confidence` grade and a `graded_by`
@@ -91,6 +98,10 @@ Recorded in `data/README.md` and in per-file notes rather than filled in:
 
 ```
 SCHEMA.md              entry contract: fields, units, grading modes, confidence
+check_schema.py        record-shape schema check
+check_counts.py        per-file and total count drift guard
+counts.json            committed expected file and entry counts
+schema/                fact-document JSON Schema
 validate_data.py       the enforcer
 validation_report.json last run
 raw/                   evidence corpus, index and manifest
