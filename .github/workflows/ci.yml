@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pypdf
+        run: pip install pypdf==7.0.0
+
+      - name: Validate fact layer
+        run: |
+          # validate_data.py hardcodes /home/mimi/afrifeval, the author's checkout
+          # path. Mirror the workspace there so the unmodified command runs.
+          sudo mkdir -p /home/mimi
+          sudo ln -sfn "$GITHUB_WORKSPACE" /home/mimi/afrifeval
+          python3 validate_data.py
