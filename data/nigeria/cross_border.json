@@ -246,7 +246,7 @@
     "corridor": "outbound"
    },
    "attribute": "payment_mix",
-   "value": "drift",
+   "value": 75,
    "unit": "percent",
    "display": "At least 75% of PTA must be disbursed via cards and approved digital channels, the remaining 25% in cash",
    "graded_by": "numeric_exact",
