@@ -53,11 +53,13 @@ Grading modes: 204 `numeric_exact`, 156 `judge_with_quote`, 50 `enum_match`,
 ## Quick start
 
 ```bash
-python3 -m pip install pypdf
+python3 -m pip install -r requirements.txt
 python3 validate_data.py
 ```
 
 Exit code 0 means every quote in every file was found in the source it cites.
+`requirements.txt` pins pypdf 7.0.0: the extraction that matches the committed
+quotes differs in 7.1+ and 6.x.
 
 ## What was verified by execution, and what was not
 

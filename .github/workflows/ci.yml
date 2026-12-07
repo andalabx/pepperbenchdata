@@ -18,13 +18,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pypdf
-        run: pip install pypdf==7.0.0
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
       - name: Validate fact layer
-        run: |
-          # validate_data.py hardcodes /home/mimi/afrifeval, the author's checkout
-          # path. Mirror the workspace there so the unmodified command runs.
-          sudo mkdir -p /home/mimi
-          sudo ln -sfn "$GITHUB_WORKSPACE" /home/mimi/afrifeval
-          python3 validate_data.py
+        run: python3 validate_data.py

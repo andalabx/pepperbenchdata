@@ -10,16 +10,22 @@ Checks per entry:
   - money values carry a *_minor unit
 
 Usage: python3 validate_data.py [--quiet]
+
+ROOT defaults to the repository root (this script's directory) and can be
+overridden with the AFRIFE_ROOT environment variable.
 Exit code 1 if any entry fails a hard check.
 """
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path("/home/mimi/afrifeval")
+# Repository root: the directory holding this script, unless AFRIFE_ROOT says
+# otherwise. Keeps the validator working from any clone, not just the author's.
+ROOT = Path(os.environ.get("AFRIFE_ROOT") or Path(__file__).resolve().parent)
 DATA = ROOT / "data"
 RAW = ROOT / "raw"
 OCR = ROOT / "ocr"
@@ -99,7 +105,7 @@ def main():
     args = ap.parse_args()
 
     if not DATA.exists():
-        print("no data/ directory")
+        print(f"no data/ directory under {ROOT}")
         return 1
 
     ids = Counter()
