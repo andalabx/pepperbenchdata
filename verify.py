@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path("/home/mimi/afrifeval/raw")
+ROOT = Path(__file__).resolve().parent / "raw"
 BAD_TITLES = re.compile(
     r"(404|not found|403|forbidden|access denied|just a moment|attention required|"
     r"are you a robot|security check|domain not found|page not found|error)",

@@ -4,13 +4,14 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/mimi/afrifeval")
-sys.path.insert(0, "/home/mimi/afrifeval/gen")
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "gen"))
 
 import validate_data as V
 import part1, part2, part3
 
-DATA = Path("/home/mimi/afrifeval/data/nigeria")
+DATA = ROOT / "data" / "nigeria"
 
 CATS = {
     "fees": (part1.SOURCES, part1.FEES),

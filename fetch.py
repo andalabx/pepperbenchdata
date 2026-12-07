@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-ROOT = Path("/home/mimi/afrifeval/raw")
+ROOT = Path(__file__).resolve().parent / "raw"
 MANIFEST = ROOT / "manifest.jsonl"
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
@@ -117,7 +117,7 @@ def fetch(item: dict, force: bool = False, dry: bool = False) -> dict:
         outdir.mkdir(parents=True, exist_ok=True)
 
     # curl writes body + headers so we can see content-type and redirect target
-    tmp = Path("/home/mimi/afrifeval/.tmp")
+    tmp = Path(__file__).resolve().parent / ".tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     body = tmp / f"body.{os.getpid()}"
     hdrs = tmp / f"hdr.{os.getpid()}"

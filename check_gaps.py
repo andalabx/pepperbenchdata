@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from pypdf import PdfReader
 
-ROOT = Path("/home/mimi/afrifeval/raw")
+ROOT = Path(__file__).resolve().parent / "raw"
 
 
 def text(p: Path) -> str:
