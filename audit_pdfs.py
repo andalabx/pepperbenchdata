@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from pypdf import PdfReader
 
-ROOT = Path("/home/mimi/afrifeval/raw")
+ROOT = Path(__file__).resolve().parent / "raw"
 rows = []
 for p in sorted(ROOT.rglob("*.pdf")):
     rel = str(p.relative_to(ROOT))

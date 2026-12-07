@@ -3,7 +3,7 @@
 
 Read-only sandbox checks. Never moves money. Never prints a key.
 
-Credentials are read from /home/mimi/afrifeval/.secrets.env (chmod 600):
+Credentials are read from .secrets.env at the repository root (chmod 600):
     PAYSTACK_SECRET_KEY=sk_test_...
     MONNIFY_API_KEY=...
     MONNIFY_SECRET_KEY=...
@@ -26,8 +26,9 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-OUT = Path("/home/mimi/afrifeval/verified")
-SECRETS = Path("/home/mimi/afrifeval/.secrets.env")
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "verified"
+SECRETS = ROOT / ".secrets.env"
 UA = "AfriFinEval/0.1 (+verification harness)"
 CTX = ssl.create_default_context()
 

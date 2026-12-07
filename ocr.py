@@ -21,8 +21,9 @@ from pathlib import Path
 
 import pymupdf
 
-RAW = Path(os.environ.get("AFRI_RAW", "/home/mimi/afrifeval/raw"))
-OUT = Path(os.environ.get("AFRI_OUT", "/home/mimi/afrifeval/ocr"))
+ROOT = Path(__file__).resolve().parent
+RAW = Path(os.environ.get("AFRI_RAW", ROOT / "raw"))
+OUT = Path(os.environ.get("AFRI_OUT", ROOT / "ocr"))
 
 TARGETS = [
     "nigeria/kyc/cbn_3_tiered_kyc_requirements.pdf",

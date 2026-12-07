@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path("/home/mimi/afrifeval/raw")
+ROOT = Path(__file__).resolve().parent / "raw"
 CATS = ["fees", "limits", "kyc", "regulations", "products",
         "interoperability", "cross_border", "agent_banking",
         "error_codes", "fraud"]

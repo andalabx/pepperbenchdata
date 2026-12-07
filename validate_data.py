@@ -11,21 +11,19 @@ Checks per entry:
 
 Usage: python3 validate_data.py [--quiet]
 
-ROOT defaults to the repository root (this script's directory) and can be
-overridden with the AFRIFE_ROOT environment variable.
+ROOT is the repository root (this script's directory).
 Exit code 1 if any entry fails a hard check.
 """
 import argparse
 import json
-import os
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-# Repository root: the directory holding this script, unless AFRIFE_ROOT says
-# otherwise. Keeps the validator working from any clone, not just the author's.
-ROOT = Path(os.environ.get("AFRIFE_ROOT") or Path(__file__).resolve().parent)
+# Repository root: the directory holding this script. Resolving from the
+# script keeps the validator working from any clone, with no path shim.
+ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 RAW = ROOT / "raw"
 OCR = ROOT / "ocr"

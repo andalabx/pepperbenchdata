@@ -1,3 +1,4 @@
-# pypdf 7.0.0 is pinned: 7.1+ changes whitespace handling in extracted text and
-# 6.x changes the Arabic extraction, both of which break quotes in data/.
+# pypdf 7.0.0 is pinned because the committed quotes depend on its extraction:
+# 7.1+ changes whitespace handling and breaks two English quotes, while 6.x
+# changes the Arabic extraction and breaks two Arabic quotes. Do not unpin.
 pypdf==7.0.0
